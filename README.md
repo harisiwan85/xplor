@@ -16,8 +16,16 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Xplor screenshot" width="100%">
+  <img src="assets/screenshot.png" alt="Xplor light mode screenshot" width="100%">
 </p>
+
+<p align="center"><sub>Light mode — This PC</sub></p>
+
+<p align="center">
+  <img src="assets/screenshot-dark.png" alt="Xplor dark mode screenshot" width="100%">
+</p>
+
+<p align="center"><sub>Dark mode — This PC</sub></p>
 
 Xplor looks and behaves like Windows Explorer — tabs, breadcrumb address bar, command bar, sidebar tree, details/list/tile/icon views, preview pane, context menus, Recycle Bin delete — and adds the features Explorer leaves out: a command palette, instant recursive search across folders and drives, a WizTree-style disk analyzer, Quick Look, a fast Gallery, configurable columns and per-folder view memory, background folder sizes, batch rename, SHA-256, undo/redo, drag-out to other apps, and a customizable light/dark theme.
 
