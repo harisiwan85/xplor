@@ -11,7 +11,7 @@ use windows::Win32::Graphics::Gdi::ClientToScreen;
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_V};
 use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetWindowRect};
 
-use crate::analysis::{self, AnalysisFile, AnalysisFolder, AnalysisMsg, AnalysisNode};
+use crate::analysis::{self, AnalysisFile, AnalysisFolder, AnalysisMsg, AnalysisNode, ExtStat};
 use crate::fs::{
     self, add_recent, default_column_widths, default_columns, Config, DriveInfo, Entry, FileKind,
     Filter, FolderView, GalleryItem, GalleryMsg, HashMsg, KnownFolder, Location, RecentItem,
@@ -389,6 +389,10 @@ pub struct AnalysisState {
     pub node: Option<AnalysisNode>,
     pub top_files: Vec<AnalysisFile>,
     pub top_folders: Vec<AnalysisFolder>,
+    pub ext_stats: Vec<ExtStat>,
+    pub expanded: HashSet<PathBuf>,
+    pub show_large_files: bool,
+    pub started: Instant,
     pub files: u64,
     pub dirs: u64,
     pub bytes: u64,
@@ -826,12 +830,18 @@ impl App {
         let generation = self.analysis.as_ref().map(|a| a.generation).unwrap_or(0) + 1;
         let cancel = Arc::new(AtomicBool::new(false));
         let (tx, rx): (Sender<AnalysisMsg>, Receiver<AnalysisMsg>) = channel();
+        let mut expanded = HashSet::new();
+        expanded.insert(root.clone());
         self.analysis = Some(AnalysisState {
             root: root.clone(),
             status: AnalysisStatus::Scanning,
             node: None,
             top_files: Vec::new(),
             top_folders: Vec::new(),
+            ext_stats: Vec::new(),
+            expanded,
+            show_large_files: false,
+            started: Instant::now(),
             files: 0,
             dirs: 0,
             bytes: 0,
@@ -895,6 +905,7 @@ impl App {
                         root,
                         top_files,
                         top_folders,
+                        ext_stats,
                         files,
                         dirs,
                         bytes,
@@ -906,6 +917,7 @@ impl App {
                             a.node = root;
                             a.top_files = top_files;
                             a.top_folders = top_folders;
+                            a.ext_stats = ext_stats;
                             a.files = files;
                             a.dirs = dirs;
                             a.bytes = bytes;

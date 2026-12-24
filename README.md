@@ -63,7 +63,7 @@ The release binary is a single **~4.8 MB** executable with the icon and DPI-awar
 
 - **Command palette** (`Ctrl+K` or `Ctrl+P`) — fuzzy-search every command and the current folder's files; arrow keys + Enter.
 - **Instant recursive search** (`Ctrl+F`) — searches the current folder tree, This PC (all drives), Home, Gallery or Disk Analysis scope in the background with a parallel worker pool, live progress and results rendered in the current view. No depth limit; supports filters in the query: `ext:pdf`, `kind:image`, `size:>10mb`, `size:<1kb`, etc.
-- **Disk Analysis** — a WizTree-style page with a squarified treemap, drill-down, hover details, a detailed folder contents list, largest folders/files lists, drive chips, scan progress and cancel. A Graphical view toggle hides the treemap for a full-width list view.
+- **Disk Analysis** — a WizTree-style three-panel page: a folder tree with size and percent columns on the left, a colorful squarified treemap (or contents list) in the center with drill-down and hover details, and a right panel with **By Extension**, a **File Types** donut chart, hints and a **Show Large Files** view. Includes drive chips, scan progress, elapsed time, file/folder counts and cancel/rescan controls in the bottom status bar.
 - **Quick Look** (`Space`) — preview the selected image, text/code file or icon in a large overlay without opening it; includes Open, Reveal and Close actions.
 - **Gallery** — fast virtualized thumbnail grid for your Pictures folder with async thumbnails, selection, context menu, search and a single-click vs double-click open setting.
 - **Batch rename** — rename many items with `{name}`, `{ext}`, `{n}`, `{nn}` placeholders and a live before/after preview.

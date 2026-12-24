@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::ffi::c_void;
 use std::fs;
 use std::os::windows::fs::MetadataExt;
@@ -37,6 +38,13 @@ pub struct AnalysisFolder {
     pub size: u64,
 }
 
+#[derive(Clone, Debug)]
+pub struct ExtStat {
+    pub ext: String,
+    pub size: u64,
+    pub count: u64,
+}
+
 #[derive(Debug)]
 pub enum AnalysisMsg {
     Progress {
@@ -51,6 +59,7 @@ pub enum AnalysisMsg {
         root: Option<AnalysisNode>,
         top_files: Vec<AnalysisFile>,
         top_folders: Vec<AnalysisFolder>,
+        ext_stats: Vec<ExtStat>,
         files: u64,
         dirs: u64,
         bytes: u64,
@@ -73,6 +82,7 @@ struct ScanCtx {
     cancelled: bool,
     top_files: Vec<AnalysisFile>,
     top_folders: Vec<AnalysisFolder>,
+    ext_stats: HashMap<String, (u64, u64)>,
 }
 
 impl ScanCtx {
@@ -152,7 +162,7 @@ impl ScanCtx {
 }
 
 const MAX_DIR_CHILDREN: usize = 220;
-const MAX_FILE_CHILDREN: usize = 90;
+const MAX_FILE_CHILDREN: usize = 400;
 
 fn scan_dir(dir: &Path, ctx: &mut ScanCtx) -> AnalysisNode {
     let name = dir
@@ -221,6 +231,11 @@ fn scan_dir(dir: &Path, ctx: &mut ScanCtx) -> AnalysisNode {
             ctx.bytes = ctx.bytes.saturating_add(sz);
             node.size = node.size.saturating_add(sz);
             ctx.record_file(&entry_name, &path, sz);
+            let ext = crate::fs::extension_of(&entry_name).to_lowercase();
+            let key = if ext.is_empty() { "(none)".to_string() } else { ext };
+            let stat = ctx.ext_stats.entry(key).or_insert((0, 0));
+            stat.0 = stat.0.saturating_add(sz);
+            stat.1 += 1;
             if files.len() < MAX_FILE_CHILDREN {
                 files.push(AnalysisNode {
                     name: entry_name,
@@ -283,6 +298,7 @@ pub fn spawn_analysis(
             cancelled: false,
             top_files: Vec::new(),
             top_folders: Vec::new(),
+            ext_stats: HashMap::new(),
         };
         ctx.send_progress();
         let mut error: Option<String> = None;
@@ -296,11 +312,19 @@ pub fn spawn_analysis(
         ctx.top_files.truncate(100);
         ctx.top_folders.sort_by(|a, b| b.size.cmp(&a.size));
         ctx.top_folders.truncate(100);
+        let mut ext_stats: Vec<ExtStat> = ctx
+            .ext_stats
+            .into_iter()
+            .map(|(ext, (size, count))| ExtStat { ext, size, count })
+            .collect();
+        ext_stats.sort_by(|a, b| b.size.cmp(&a.size).then_with(|| a.ext.cmp(&b.ext)));
+        ext_stats.truncate(80);
         let _ = ctx.tx.send(AnalysisMsg::Done {
             generation,
             root: node,
             top_files: ctx.top_files,
             top_folders: ctx.top_folders,
+            ext_stats,
             files: ctx.files,
             dirs: ctx.dirs,
             bytes: ctx.bytes,
