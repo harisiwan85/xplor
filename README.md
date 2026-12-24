@@ -63,7 +63,7 @@ The release binary is a single **~4.8 MB** executable with the icon and DPI-awar
 
 - **Command palette** (`Ctrl+K` or `Ctrl+P`) — fuzzy-search every command and the current folder's files; arrow keys + Enter.
 - **Instant recursive search** (`Ctrl+F`) — searches the current folder tree, This PC (all drives), Home, Gallery or Disk Analysis scope in the background with a parallel worker pool, live progress and results rendered in the current view. No depth limit; supports filters in the query: `ext:pdf`, `kind:image`, `size:>10mb`, `size:<1kb`, etc.
-- **Disk Analysis** — a WizTree-style three-panel page: a folder tree with size and percent columns on the left, a colorful squarified treemap (or contents list) in the center with drill-down and hover details, and a right panel with **By Extension**, a **File Types** donut chart, hints and a **Show Large Files** view. Includes drive chips, scan progress, elapsed time, file/folder counts and cancel/rescan controls in the bottom status bar.
+- **Disk Analysis** — a WizTree-style three-panel page: a folder tree with size and percent columns on the left, a colorful squarified treemap (or contents list) in the center with drill-down and hover details, and a right panel with **By Extension**, a **File Types** donut chart, hints and a **Show Large Files** view. Includes drive chips, scan progress, elapsed time, file/folder counts and cancel/rescan controls in the bottom status bar. The scanner uses `NtQueryDirectoryFile` with a 4 MB thread-local buffer and a parallel worker pool (up to 16 threads) to enumerate directories without per-file metadata calls.
 - **Quick Look** (`Space`) — preview the selected image, text/code file or icon in a large overlay without opening it; includes Open, Reveal and Close actions.
 - **Gallery** — fast virtualized thumbnail grid for your Pictures folder with async thumbnails, selection, context menu, search and a single-click vs double-click open setting.
 - **Batch rename** — rename many items with `{name}`, `{ext}`, `{n}`, `{nn}` placeholders and a live before/after preview.
@@ -171,6 +171,7 @@ Measured on the development machine (Windows 11, release build, 1280x800 window)
 
 - Time from process start to window creation: **~0.1 s** (release build)
 - Working set after startup: **~100–110 MB** (private memory **~60 MB**)
+- Disk Analysis scan: **~2.1 million files / 384k folders on `C:\` in ~12 s** (NVMe SSD, release build)
 
 The app loads the system Segoe UI Semilight / Segoe UI / Segoe UI Variable / Segoe UI Semibold / Segoe Fluent Icons / Consolas fonts directly from `C:\Windows\Fonts` so text and icons match Windows 11 without bundling font files. Segoe UI Semilight is used as the primary UI font (with Segoe UI regular and Segoe UI Variable as fallbacks) for a lighter, less bold appearance; Segoe UI Semibold is reserved for headings and emphasis.
 
