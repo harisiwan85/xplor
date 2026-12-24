@@ -39,12 +39,12 @@ fn setup_fonts(ctx: &egui::Context) {
     if has_var || has_regular || has_semilight {
         let prop = fonts.families.entry(FontFamily::Proportional).or_default();
         let mut idx = 0usize;
-        if has_semilight {
-            prop.insert(idx, "segoe_sl".to_string());
-            idx += 1;
-        }
         if has_regular {
             prop.insert(idx, "segoe".to_string());
+            idx += 1;
+        }
+        if has_semilight {
+            prop.insert(idx, "segoe_sl".to_string());
             idx += 1;
         }
         if has_var {
