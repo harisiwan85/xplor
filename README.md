@@ -12,7 +12,12 @@
   <a href="https://www.rust-lang.org/"><img alt="Rust" src="https://img.shields.io/badge/Rust-2021-orange?logo=rust&logoColor=white"></a>
   <a href="https://github.com/emilk/egui"><img alt="egui" src="https://img.shields.io/badge/UI-egui%20%2F%20eframe-blue"></a>
   <a href="https://www.microsoft.com/windows/windows-11"><img alt="Windows" src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white"></a>
+  <a href="https://github.com/harisiwan85/xplor/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/harisiwan85/xplor?display_name=tag"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/harisiwan85/xplor/releases/latest"><b>⬇️ Download the latest Windows executable</b></a>
 </p>
 
 <p align="center">
