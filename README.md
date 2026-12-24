@@ -209,8 +209,6 @@ The app loads the system Segoe UI Semilight / Segoe UI / Segoe UI Variable / Seg
 ## 🙏 Acknowledgements
 
 - [egui](https://github.com/emilk/egui) / [eframe](https://github.com/emilk/eframe) — immediate-mode GUI framework.
-- [Arke](https://github.com/Koimsurai/Arke) — inspiration for the fast own context menu with the Windows menu one click away, undo/redo, drag-out, tabbed Properties, manual tree expansion, slow-click rename and range selection.
-- Windows 11 File Explorer — the visual and interaction reference.
 
 ---
 
