@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Xplor light mode screenshot" width="100%">
+  <img src="assets/screenshot-light.png" alt="Xplor light mode screenshot" width="100%">
 </p>
 
 <p align="center"><sub>Light mode — This PC</sub></p>
