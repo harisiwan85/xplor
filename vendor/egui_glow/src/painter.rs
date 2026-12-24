@@ -541,10 +541,10 @@ impl Painter {
 
                 let data: Vec<u8> = {
                     profiling::scope!("font -> sRGBA");
-                    // Xplor: linear glyph coverage avoids the dark halo around text
-                    // caused by egui's default 0.55 coverage gamma.
+                    // Xplor: use a lighter coverage gamma than egui's default 0.55
+                    // to avoid the dark halo around text while keeping it readable.
                     image
-                        .srgba_pixels(Some(1.0))
+                        .srgba_pixels(Some(0.85))
                         .flat_map(|a| a.to_array())
                         .collect()
                 };
